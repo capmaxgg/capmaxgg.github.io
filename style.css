@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3f5fb;
+  --text: #161a33;
+  --line: #c5cbe0;
+  --link: #2f3fc4;
+  --video: #ffc93c;
+  --code: #2f3fc4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121528;
+    --text: #eef0fa;
+    --line: #353b60;
+    --link: #a9b4ff;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 1.125rem/1.6 "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+h1, h2, .logo {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); max-width: 15ch; letter-spacing: -0.02em; }
+h2 { font-size: 2rem; margin-bottom: 1rem; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
+.bar a { color: var(--text); text-decoration: none; }
+.bar a:hover { text-decoration: underline; }
+.logo { font-size: 1.5rem; }
+nav { display: flex; gap: 1.5rem; }
+
+.intro { padding-block: clamp(3rem, 9vw, 7rem) 3rem; }
+.intro p { max-width: 55ch; margin-top: 1.5rem; }
+
+/* Two slanted halves: creator and developer */
+.split { display: grid; grid-template-columns: 1fr 1fr; }
+.panel { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 3rem; }
+.panel p { margin-bottom: 1.5rem; }
+.video { background: var(--video); color: #161a33; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+.code { background: var(--code); color: #fff; margin-left: -5%; padding-left: 5rem; clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%); }
+
+.button {
+  margin-top: auto;
+  padding: 0.7rem 1.2rem;
+  border: 2px solid currentColor;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+
+#skills, #contact { padding-top: 5rem; }
+dl div { display: grid; grid-template-columns: 12rem 1fr; padding-block: 1rem; border-top: 1px solid var(--line); }
+dt { font-weight: 700; }
+
+.email { font-size: clamp(1.4rem, 5vw, 2.5rem); overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.5rem; list-style: none; }
+footer { padding-block: 5rem 2rem; }
+
+@media (max-width: 700px) {
+  .split { grid-template-columns: 1fr; }
+  .panel { padding: 2rem 1.5rem; }
+  .video, .code { clip-path: none; margin-left: 0; }
+  dl div { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
